@@ -1,0 +1,51 @@
+GLOF MASTER DATASET COMPARISON
+======================================================================
+New file: E:\STUDY\7th Sem\Major Project\GLOF\data\processed\master_merged.csv
+Old file: E:\STUDY\7th Sem\Major Project\GLOF\data\processed\master_multisensor_merged.csv
+
+SHAPE
+----------------------------------------------------------------------
+New rows: 65,208
+Old rows: 65,208
+New columns: 20
+Old columns: 18
+Aligned keys: 65,208
+Keys only in new file: 0
+Keys only in old file: 0
+
+SCHEMA
+----------------------------------------------------------------------
+Only in new: ['S1_valid_frac', 'S1_water_area_km2']
+Only in old: []
+
+OVERALL
+----------------------------------------------------------------------
+Shared columns: 18
+Aligned value positions: 1,173,744
+Compared non-null values: 1,015,091
+Exact matching non-null values: 497,784
+Matching null values: 75,443
+Overall exact-or-null match: 48.84% (non-null values compared with a 1e-9 tolerance)
+
+COLUMN COMPARISON
+----------------------------------------------------------------------
+ERA5_temp_C: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+ERA5_temp_K: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+GPM_Precipitation_mm: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+GPM_Scan_Count: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+LST_Day_C: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+LST_Night_C: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+LST_Scan_Count: compared=65,208, exact=65,208 (100%), MAE=0, RMSE=0, correlation=1, mean_relative_diff=0%, null_match=100%
+S1_observations: compared=58,608, exact=8,511 (14.521908%), MAE=10.54298, RMSE=12.367895, correlation=0.67819716, mean_relative_diff=70.631284%, null_match=89.878543%
+S1_valid_frac: schema-only difference (new=True, old=False)
+S1_water_area_km2: schema-only difference (new=True, old=False)
+S2_NDWI_mean: compared=34,402, exact=36 (0.10464508%), MAE=0.33693609, RMSE=0.41519444, correlation=0.39849547, mean_relative_diff=644.87796%, null_match=80.220218%
+S2_observations: compared=65,208, exact=31,038 (47.598454%), MAE=6.1797632, RMSE=11.524628, correlation=0.7121812, mean_relative_diff=36.91875%, null_match=100%
+S2_water_area_km2: compared=47,297, exact=1,737 (3.6725374%), MAE=0.055158115, RMSE=0.10820777, correlation=0.89544658, mean_relative_diff=15425.388%, null_match=72.532511%
+VH_mean: compared=50,442, exact=0 (0%), MAE=4.6091772, RMSE=5.3416691, correlation=0.61108116, mean_relative_diff=21.587871%, null_match=89.967489%
+VH_median: compared=50,442, exact=0 (0%), MAE=4.8326317, RMSE=5.6098516, correlation=0.59715525, mean_relative_diff=22.356861%, null_match=89.967489%
+VH_stdDev: compared=50,442, exact=0 (0%), MAE=1.863707, RMSE=2.1359412, correlation=0.30344925, mean_relative_diff=85.696076%, null_match=89.967489%
+VV_mean: compared=50,442, exact=0 (0%), MAE=5.0444998, RMSE=5.9674029, correlation=0.37203568, mean_relative_diff=47.821314%, null_match=89.967489%
+VV_median: compared=50,442, exact=0 (0%), MAE=5.3325887, RMSE=6.3709742, correlation=0.35889664, mean_relative_diff=49.831684%, null_match=89.967489%
+VV_stdDev: compared=50,442, exact=0 (0%), MAE=1.9876723, RMSE=2.3367288, correlation=0.30058684, mean_relative_diff=88.762398%, null_match=89.967489%
+angle_mean: compared=50,468, exact=6 (0.011888722%), MAE=1.2885085, RMSE=2.8717129, correlation=0.40117662, mean_relative_diff=3.1552188%, null_match=89.956754%

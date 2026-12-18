@@ -1,7 +1,7 @@
 """
 GLOF Project — Master Multisensor Dataset Merge
 
-src/preprocessing/merge_master.py
+src/preprocessing/merge-master.py
 
 Merges the already-processed master datasets:
 
@@ -41,7 +41,7 @@ PROJECT_ROOT = SCRIPT_DIR.parents[1]
 
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
-OUTPUT_FILE = PROCESSED_DIR / "master_multisensor_merged.csv"
+OUTPUT_FILE = PROCESSED_DIR / "master_merged.csv"
 
 
 # ============================================================
@@ -118,7 +118,8 @@ print("=" * 70)
 first_name = "ERA5"
 
 master = pd.read_csv(
-    FILES[first_name]
+    FILES[first_name],
+    dtype={"GL_ID": "string"}
 )
 
 print(
@@ -146,6 +147,55 @@ def validate_key_columns(df, name):
             f"\n{name} is missing required key columns: "
             f"{missing}"
         )
+
+
+def reconcile_duplicate_keys(df, name):
+    """Collapse repeated sensor keys without changing the master key schema."""
+
+    duplicate_mask = df.duplicated(subset=KEY_COLUMNS, keep=False)
+    if not duplicate_mask.any():
+        return df
+
+    duplicate_count = int(duplicate_mask.sum())
+    duplicate_keys = int(df.loc[duplicate_mask, KEY_COLUMNS].drop_duplicates().shape[0])
+    print(
+        f"\n{name}: found {duplicate_count:,} rows across "
+        f"{duplicate_keys:,} duplicate keys."
+    )
+    print(f"{name}: aggregating duplicate keys using numeric means.")
+
+    value_columns = [
+        col
+        for col in df.columns
+        if col not in KEY_COLUMNS
+        and col != "Id"
+    ]
+    numeric_columns = [
+        col
+        for col in value_columns
+        if pd.api.types.is_numeric_dtype(df[col])
+    ]
+
+    if name == "S1" and "S1_observations" in numeric_columns:
+        aggregation = {
+            col: ("max" if col == "S1_observations" else "mean")
+            for col in numeric_columns
+        }
+        reconciled = (
+            df.groupby(KEY_COLUMNS, as_index=False, sort=False)
+            .agg(aggregation)
+        )
+    else:
+        reconciled = (
+            df.groupby(KEY_COLUMNS, as_index=False, sort=False)[numeric_columns]
+            .mean()
+        )
+
+    print(
+        f"{name}: duplicate reconciliation retained "
+        f"{len(reconciled):,} unique key rows."
+    )
+    return reconciled
 
 
 validate_key_columns(master, first_name)
@@ -207,6 +257,13 @@ for name in [
     print("-" * 70)
 
     df = pd.read_csv(path)
+    if "GL_ID" in df.columns:
+        df["GL_ID"] = df["GL_ID"].astype("string").str.strip()
+
+    validate_key_columns(df, name)
+
+    if name == "S1":
+        df = reconcile_duplicate_keys(df, name)
 
     print(
         f"Rows: {len(df):,}"
@@ -390,7 +447,7 @@ print(
 
 print(
     f"Date range:       "
-    f"{master['date'].min()} → {master['date'].max()}"
+    f"{master['date'].min()} -> {master['date'].max()}"
 )
 
 
