@@ -20,7 +20,7 @@ They are merged horizontally so that each
 GL_ID-month receives attributes from every sensor.
 
 OUTPUT:
-    data/processed/master_multisensor_merged.csv
+    data/processed/master_merged_updated.csv
 
 Run from anywhere inside the repository:
 
@@ -41,7 +41,7 @@ PROJECT_ROOT = SCRIPT_DIR.parents[1]
 
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
-OUTPUT_FILE = PROCESSED_DIR / "master_merged.csv"
+OUTPUT_FILE = PROCESSED_DIR / "master_merged_updated.csv"
 
 
 # ============================================================
